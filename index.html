@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>星炉铁匠铺 — 像素抽卡锻造物语 v2.0</title>
+  <title>星炉铁匠铺 — 像素抽卡锻造物语 v3.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
@@ -16,14 +16,15 @@
       <div class="hud-brand">
         <canvas id="hud-logo" width="32" height="32" class="pixel-icon-canvas"></canvas>
         <div class="brand-text">
-          <div class="game-title">星炉铁匠铺 <span class="pixel-en">PIXEL FORGE II</span></div>
+          <div class="game-title">星炉铁匠铺 <span class="pixel-en">PIXEL FORGE III</span></div>
           <div class="sub-status">
-            <span id="hud-rank" class="rank-badge">Lv.1 学徒铁匠</span>
+            <span id="hud-realm" class="realm-badge">一阶·边境铁匠村</span>
+            <span id="hud-rank" class="rank-badge">Lv.1 见习铁匠</span>
             <span class="rep-wrap">
-              经验 <span id="hud-rep-text">0/100</span>
+              经验 <span id="hud-rep-text">0/90</span>
               <span class="mini-bar"><span id="hud-rep-fill" style="width: 0%"></span></span>
             </span>
-            <span id="hud-sp-badge" class="sp-pill hidden">技能点 +0</span>
+            <span id="hud-sp-badge" class="sp-pill hidden" title="点击前往技能树">技能点 +0</span>
           </div>
         </div>
       </div>
@@ -32,17 +33,22 @@
         <div class="res-pill gold-pill" title="金币：用于购买材料、锻造和工坊升级">
           <span class="res-icon" data-sprite="coin"></span>
           <span class="res-label">金币</span>
-          <span id="hud-gold" class="res-val pixel-num">600</span>
+          <span id="hud-gold" class="res-val pixel-num">420</span>
         </div>
-        <div class="res-pill gem-pill" title="星钻：用于时空星界神炉抽卡">
+        <div class="res-pill gem-pill" title="星钻：用于高阶抽卡，通过悬赏/远征/成就/运词条获取">
           <span class="res-icon" data-sprite="star_gem"></span>
           <span class="res-label">星钻</span>
-          <span id="hud-gems" class="res-val pixel-num">15</span>
+          <span id="hud-gems" class="res-val pixel-num">5</span>
         </div>
         <div class="res-pill dust-pill" title="附魔尘：用于给装备添加属性、强化与洗练">
           <span class="res-icon" data-sprite="enchant_dust"></span>
           <span class="res-label">附魔尘</span>
-          <span id="hud-dust" class="res-val pixel-num">20</span>
+          <span id="hud-dust" class="res-val pixel-num">14</span>
+        </div>
+        <div class="res-pill stamina-pill" title="远征体力：挑战秘境 Boss 消耗，每天刷新恢复满值">
+          <span class="res-icon" data-sprite="battle"></span>
+          <span class="res-label">体力</span>
+          <span id="hud-stamina" class="res-val pixel-num">3/3</span>
         </div>
         <div class="res-pill day-pill" title="当前营业天数">
           <span class="res-label">DAY</span>
@@ -60,9 +66,8 @@
 
     <!-- Main Split Layout -->
     <main class="main-grid">
-      <!-- Left Column: Live Pixel Workshop Scene + Equipment Inventory -->
+      <!-- Left Column: Live Pixel Workshop Scene + Multi-Sort Armory -->
       <section class="left-column">
-        <!-- Animated Pixel Art Workshop Stage -->
         <div class="stage-card pixel-panel">
           <div class="stage-header">
             <span class="panel-tag">工坊实景</span>
@@ -70,11 +75,11 @@
               <span id="stage-furnace-lvl" class="tag-chip">熔炉 Lv.1</span>
               <span id="stage-anvil-lvl" class="tag-chip">铁砧 Lv.1</span>
               <span id="stage-luck-info" class="tag-chip chip-gold">品质加成 +0</span>
+              <span id="stage-ach-bonus" class="tag-chip chip-purple" title="成就点数与镇店之宝提供的声望加成">声望 +0%</span>
             </div>
           </div>
           <div class="canvas-wrapper">
             <canvas id="workshop-canvas" width="480" height="320"></canvas>
-            <!-- Interactive Timing Bar Overlay during active forging -->
             <div id="forge-minigame-overlay" class="forge-overlay hidden">
               <div class="forge-mini-box pixel-panel-dark">
                 <div class="forge-mini-title">
@@ -94,73 +99,124 @@
               </div>
             </div>
           </div>
-          <!-- Live Ticker / Log -->
           <div class="log-strip">
             <span class="log-badge">铁匠日志</span>
-            <div id="activity-log" class="log-text">欢迎来到星炉铁匠铺 v2.0！52 款奇幻典故神兵、五行与光暗时空运属性、铁匠技能树已全面上线！</div>
+            <div id="activity-log" class="log-text">欢迎来到星炉铁匠铺 v3.0！重平衡多日成长曲线、武器鉴赏卡、11维排序、42项成就与勇者远征 Boss 全面开启！</div>
           </div>
         </div>
 
-        <!-- Equipment Warehouse / Inventory -->
+        <!-- Upgraded Multi-Dimensional Equipment Armory -->
         <div class="inventory-card pixel-panel">
           <div class="panel-header">
             <div class="panel-title-group">
               <span class="panel-tag">装备仓库</span>
-              <span id="inv-count" class="count-chip pixel-num">0 / 24</span>
+              <span id="inv-count" class="count-chip pixel-num">0 / 30</span>
+              <span class="hint-text" style="font-size:10px;">点【鉴赏】或双击卡片查看神器详情</span>
             </div>
-            <div class="inv-tools">
-              <select id="inv-filter" class="pixel-select">
-                <option value="all">全部装备</option>
-                <option value="weapon">仅武器</option>
-                <option value="armor">仅防具</option>
-                <option value="high">SR及以上</option>
+            <button id="btn-quicksell-junk" class="pixel-btn btn-small btn-gold" title="一键卖出所有未锁定/未出战/非镇店的普通(N)和精良(R)装备">清仓(N/R)</button>
+          </div>
+
+          <!-- Multi-Dimension Filter & Sort Bar -->
+          <div class="armory-toolbar">
+            <input type="text" id="inv-search" class="pixel-input" placeholder="搜名称 / 材料 / 词条..." />
+            <select id="inv-filter-slot" class="pixel-select" title="按部位筛选">
+              <option value="all">全部部位</option>
+              <option value="weapon">全部武器</option>
+              <option value="armor">全部防具</option>
+              <option value="mage">法器</option>
+              <option value="bow">弓弩</option>
+              <option value="sword">长剑</option>
+              <option value="stab">枪刺</option>
+              <option value="knife">匕刀</option>
+              <option value="heavy">重武</option>
+              <option value="helmet">头盔</option>
+              <option value="chest">胸甲</option>
+              <option value="shield">盾牌</option>
+              <option value="gauntlet">护手</option>
+              <option value="boots">战靴</option>
+              <option value="cloak">披风</option>
+            </select>
+            <select id="inv-filter-rarity" class="pixel-select" title="按稀有度筛选">
+              <option value="all">全稀有度</option>
+              <option value="UR">仅 UR 神话</option>
+              <option value="SSR">仅 SSR 传说</option>
+              <option value="SR">仅 SR 史诗</option>
+              <option value="R">仅 R 精良</option>
+              <option value="N">仅 N 普通</option>
+              <option value="SR+">SR 及以上</option>
+            </select>
+            <select id="inv-filter-elem" class="pixel-select" title="按元素或状态筛选">
+              <option value="all">全元素/状态</option>
+              <option value="synergy">✦ 激活共鸣</option>
+              <option value="gem">◆ 已镶宝石</option>
+              <option value="showcase">★ 镇店之宝</option>
+              <option value="equipped">⚔ 勇者出战</option>
+              <option value="金">元素: 金</option>
+              <option value="木">元素: 木</option>
+              <option value="水">元素: 水</option>
+              <option value="火">元素: 火</option>
+              <option value="土">元素: 土</option>
+              <option value="光">元素: 光</option>
+              <option value="暗">元素: 暗</option>
+              <option value="时">元素: 时</option>
+              <option value="空">元素: 空</option>
+              <option value="运">元素: 运</option>
+            </select>
+            <div class="sort-pair">
+              <select id="inv-sort" class="pixel-select" title="排序维度">
+                <option value="newest">按锻造时间</option>
+                <option value="power">按综合战力</option>
+                <option value="value">按预估售价</option>
+                <option value="rarity">按稀有度</option>
+                <option value="atk">按攻击力 ATK</option>
+                <option value="def">按防御力 DEF</option>
+                <option value="hp">按生命值 HP</option>
+                <option value="crit">按暴击率 CRIT</option>
+                <option value="level">按强化等级</option>
+                <option value="affixes">按词条数量</option>
+                <option value="synergies">按共鸣数量</option>
               </select>
-              <select id="inv-sort" class="pixel-select">
-                <option value="newest">最新打造</option>
-                <option value="value">价值最高</option>
-                <option value="rarity">稀有度最高</option>
-                <option value="power">战力最高</option>
-              </select>
-              <button id="btn-quicksell-junk" class="pixel-btn btn-small btn-gold" title="一键卖出所有未锁定的普通(N)和精良(R)装备">清仓(N/R)</button>
+              <button id="btn-sort-dir" class="pixel-btn btn-small" title="切换降序/升序">↓降</button>
             </div>
           </div>
+
           <div id="inventory-grid" class="inventory-grid"></div>
         </div>
       </section>
 
-      <!-- Right Column: Tabbed Operations -->
+      <!-- Right Column: 9 Crisp Single-Line Tabs -->
       <section class="right-column pixel-panel">
         <nav class="tab-bar" role="tablist">
           <button class="tab-btn active" data-tab="forge">
-            <span class="tab-sprite" data-sprite="hammer"></span>
-            <span>锻造台</span>
+            <span class="tab-sprite" data-sprite="hammer"></span><span>锻造</span>
           </button>
           <button class="tab-btn" data-tab="enchant">
-            <span class="tab-sprite" data-sprite="rune_fire"></span>
-            <span>附魔强化</span>
+            <span class="tab-sprite" data-sprite="rune_fire"></span><span>附魔</span>
           </button>
           <button class="tab-btn" data-tab="gacha">
-            <span class="tab-sprite" data-sprite="chest"></span>
-            <span>秘境抽卡</span>
+            <span class="tab-sprite" data-sprite="chest"></span><span>抽卡</span>
             <span id="gacha-pity-badge" class="tab-badge">0/40</span>
           </button>
           <button class="tab-btn" data-tab="market">
-            <span class="tab-sprite" data-sprite="ore_iron"></span>
-            <span>材料商店</span>
+            <span class="tab-sprite" data-sprite="ore_iron"></span><span>商店</span>
           </button>
           <button class="tab-btn" data-tab="counter">
-            <span class="tab-sprite" data-sprite="coin"></span>
-            <span>售卖柜台</span>
+            <span class="tab-sprite" data-sprite="coin"></span><span>售卖</span>
             <span id="counter-badge" class="tab-badge badge-green">3</span>
           </button>
+          <button class="tab-btn" data-tab="expedition">
+            <span class="tab-sprite" data-sprite="battle"></span><span>远征</span>
+          </button>
           <button class="tab-btn" data-tab="skills">
-            <span class="tab-sprite" data-sprite="skill_book"></span>
-            <span>技能树</span>
+            <span class="tab-sprite" data-sprite="skill_book"></span><span>技能</span>
             <span id="skills-sp-badge" class="tab-badge badge-gold hidden">1</span>
           </button>
+          <button class="tab-btn" data-tab="achievements">
+            <span class="tab-sprite" data-sprite="trophy"></span><span>成就</span>
+            <span id="ach-claim-badge" class="tab-badge badge-gold hidden">0</span>
+          </button>
           <button class="tab-btn" data-tab="workshop">
-            <span class="tab-sprite" data-sprite="star_gem"></span>
-            <span>工坊图鉴</span>
+            <span class="tab-sprite" data-sprite="star_gem"></span><span>工坊</span>
           </button>
         </nav>
 
@@ -180,7 +236,7 @@
               <div class="forge-section">
                 <div class="section-head">
                   <h3>2. 投入主材料 & 辅助催化剂</h3>
-                  <span class="hint-text">秘银/瓦雷利亚钢/振金/乌鲁神铁等高阶材料大幅提升品质与稀有度</span>
+                  <span class="hint-text">进阶工坊境界与高阶神材逐步解锁 SSR/UR 出货区间</span>
                 </div>
                 <div class="forge-slots-row">
                   <div class="slot-box">
@@ -212,17 +268,15 @@
                     <input type="checkbox" id="chk-auto-forge" />
                     <span>快速自动锻造</span>
                   </label>
-                  <div class="forge-btn-row">
-                    <button id="btn-start-forge" class="pixel-btn btn-fire btn-large">
-                      开炉锻造 (<span id="forge-cost-gold">24</span>G)
-                    </button>
-                  </div>
+                  <button id="btn-start-forge" class="pixel-btn btn-fire btn-large">
+                    开炉锻造 (<span id="forge-cost-gold">24</span>G)
+                  </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- TAB 2: ENCHANT / ATTRIBUTES -->
+          <!-- TAB 2: ENCHANT -->
           <div id="tab-enchant" class="tab-pane">
             <div id="enchant-empty" class="empty-state pixel-inset">
               <div class="empty-title">请先从左侧【装备仓库】点击选中一件武器或防具</div>
@@ -237,7 +291,10 @@
                 <div class="ench-item-meta">
                   <div class="ench-title-row">
                     <h3 id="ench-item-name">精钢长剑 +0</h3>
-                    <button id="btn-lock-item" class="pixel-btn btn-small">锁定保护</button>
+                    <div style="display:flex;gap:5px;">
+                      <button id="btn-ench-inspect" class="pixel-btn btn-small btn-cyan">鉴赏卡</button>
+                      <button id="btn-lock-item" class="pixel-btn btn-small">锁定保护</button>
+                    </div>
                   </div>
                   <div id="ench-item-base-stats" class="stat-chips"></div>
                   <div id="ench-synergy-bar" class="synergy-bar hidden"></div>
@@ -249,18 +306,15 @@
                 </div>
               </div>
 
-              <!-- Current Affixes List -->
               <div class="forge-section">
                 <div class="section-head">
                   <h3>当前装备属性词条</h3>
-                  <span class="hint-text">搭配【时+空】【光+暗】【五行相生】【运+商/星】可触发元素共鸣暴涨售价！</span>
+                  <span class="hint-text">搭配【时+空】【光+暗】【五行相生】【运+商/星】触发元素共鸣！</span>
                 </div>
                 <div id="ench-affix-list" class="affix-list"></div>
               </div>
 
-              <!-- Enchantment Operations Grid -->
               <div class="enchant-ops-grid">
-                <!-- Op 1: Add New Attribute -->
                 <div class="op-card pixel-inset">
                   <div class="op-title">1. 铭刻新属性 (附魔)</div>
                   <div class="op-desc">消耗附魔尘随机铭刻五行/本源词条，或用【定向符文】精准刻录光·暗·时·空·运！</div>
@@ -271,10 +325,9 @@
                   <button id="btn-add-affix" class="pixel-btn btn-purple">铭刻新属性</button>
                 </div>
 
-                <!-- Op 2: Strengthen +1~+10 -->
                 <div class="op-card pixel-inset">
                   <div class="op-title">2. 铁砧强化 (+1 ~ +10)</div>
-                  <div class="op-desc">大幅提升基础攻防与售价！失败不碎装备，并累积必成祝福值。</div>
+                  <div class="op-desc">稳步提升攻防与市价！失败不碎装备并积累祝福值，高阶强化消耗渐增。</div>
                   <div class="upgrade-meta">
                     <span>成功率: <b id="up-rate" class="green-text">100%</b></span>
                     <span>祝福值: <b id="up-blessing" class="gold-text">0%</b></span>
@@ -286,10 +339,9 @@
                   <button id="btn-strengthen" class="pixel-btn btn-fire">强化装备</button>
                 </div>
 
-                <!-- Op 3: Reforge Affixes -->
                 <div class="op-card pixel-inset">
                   <div class="op-title">3. 词条洗练 (重铸属性与星级)</div>
-                  <div class="op-desc">重随机所有未锁定词条的元素类型与星级(C~SS)，凑齐时空/光暗/五行共鸣！</div>
+                  <div class="op-desc">重随机所有未锁定词条的元素类型与星级(C~SS)，冲击双SS与元素共鸣！</div>
                   <div class="upgrade-meta">
                     <span>已锁定词条: <b id="locked-affix-num">0</b></span>
                     <span>消耗: <b id="reforge-cost-text">2 附魔尘 + 40G</b></span>
@@ -297,10 +349,9 @@
                   <button id="btn-reforge" class="pixel-btn btn-cyan">洗练未锁定词条</button>
                 </div>
 
-                <!-- Op 4: Infuse Gem -->
                 <div class="op-card pixel-inset">
                   <div class="op-title">4. 宝石镶嵌 (元素觉醒)</div>
-                  <div class="op-desc">镶嵌五行宝石或时间/空间/福灵星钻，赋予流光特效与最高 +115% 售价加成！</div>
+                  <div class="op-desc">镶嵌五行宝石或时间/空间/福灵星钻，赋予流光像素特效、额外属性与共鸣！</div>
                   <div class="rune-select-row">
                     <label>选择宝石:</label>
                     <select id="infuse-gem-select" class="pixel-select"></select>
@@ -323,7 +374,7 @@
                 <div class="banner-info">
                   <div class="banner-title-row">
                     <h2 id="banner-name">边境矿脉寻宝池</h2>
-                    <span id="banner-tag" class="rarity-pill pill-r">基础金币池</span>
+                    <span id="banner-tag" class="rarity-pill pill-r">一阶金币池</span>
                   </div>
                   <p id="banner-desc" class="banner-desc"></p>
                   <div class="pity-meters">
@@ -343,27 +394,27 @@
               <div class="gacha-actions-bar">
                 <button id="btn-pull-1" class="pixel-btn btn-large btn-cyan">单抽 ×1</button>
                 <button id="btn-pull-10" class="pixel-btn btn-large btn-gold">十连抽 ×10 (必出SR+)</button>
-                <button id="btn-exchange-gems" class="pixel-btn btn-small" title="用金币兑换星钻">金币换星钻 (250G→1星钻)</button>
+                <button id="btn-exchange-gems" class="pixel-btn btn-small" title="每日限额用金币兑换星钻">每日换星钻</button>
               </div>
 
               <div class="forge-section">
                 <div class="section-head">
-                  <h3>卡池高阶产出预览 (传说金属 / 五行与时空符文 / 典故图纸 / 觉醒宝石)</h3>
+                  <h3>卡池高阶产出预览 (传说神材 / 五行与时空符文 / 典故图纸 / 觉醒宝石)</h3>
                 </div>
                 <div id="gacha-pool-preview" class="pool-preview-grid"></div>
               </div>
             </div>
           </div>
 
-          <!-- TAB 4: MATERIAL MARKET -->
+          <!-- TAB 4: MARKET -->
           <div id="tab-market" class="tab-pane">
             <div class="market-top-bar pixel-inset">
               <div>
                 <div class="market-title">矮人商队材料市场</div>
-                <div class="market-sub">每日行情波动，绿色为今日特价！瓦雷利亚钢、振金、乌鲁神铁等顶级传说材料可通过秘境抽卡获取。</div>
+                <div class="market-sub">晋升工坊境界将逐步开放秘银、瓦雷利亚钢、月华淬火液等高阶货源！绿色为今日特价。</div>
               </div>
               <div class="market-btns">
-                <button id="btn-refresh-market" class="pixel-btn btn-small btn-cyan">刷新行情 (40G)</button>
+                <button id="btn-refresh-market" class="pixel-btn btn-small btn-cyan">刷新行情 (45G)</button>
                 <button id="btn-open-bag" class="pixel-btn btn-small">查看我的材料袋</button>
               </div>
             </div>
@@ -379,39 +430,83 @@
             <div id="market-grid" class="market-grid"></div>
           </div>
 
-          <!-- TAB 5: ADVENTURER COUNTER & AUCTION -->
+          <!-- TAB 5: COUNTER, BOUNTIES & AUCTION -->
           <div id="tab-counter" class="tab-pane">
             <div class="counter-top-bar pixel-inset">
               <div>
-                <div class="market-title">冒险者交易柜台 & 皇家拍卖</div>
-                <div class="market-sub">满足冒险者的元素偏好可享 1.4x ~ 2.4x 溢价！附带【运】属性成交更有概率额外爆出星钻！</div>
+                <div class="market-title">冒险者交易柜台 & 王室悬赏委托</div>
+                <div class="market-sub" id="counter-budget-hint">当前境界客人收购预算上限: 1,800G（晋升境界可吸引更富豪的收藏家并解锁皇家拍卖行！）</div>
               </div>
               <div class="market-btns">
-                <button id="btn-next-day" class="pixel-btn btn-small btn-gold">迎接新一批客人 (下一天)</button>
-                <button id="btn-open-auction" class="pixel-btn btn-small btn-purple">皇家拍卖行 (SR+)</button>
+                <button id="btn-next-day" class="pixel-btn btn-small btn-gold">进入下一天 (刷新客人+恢复体力)</button>
+                <button id="btn-open-auction" class="pixel-btn btn-small btn-purple">皇家拍卖行</button>
               </div>
             </div>
 
             <div id="customer-list" class="customer-list"></div>
 
+            <!-- Royal Guild Bounties Section -->
+            <div class="forge-section" style="margin-bottom:10px;">
+              <div class="section-head">
+                <h3>王室长期悬赏委托 (稳定赚取星钻、大量经验与稀有素材!)</h3>
+                <span class="hint-text">选中仓库内符合条件的装备即可点击【交付悬赏】</span>
+              </div>
+              <div id="bounty-list" class="bounty-list"></div>
+            </div>
+
             <div class="direct-sell-box pixel-inset">
               <div class="direct-sell-info">
                 <div class="op-title">当前选中装备直接出售 / 拍卖</div>
-                <div id="direct-sell-preview" class="op-desc">请在左侧仓库选中一件装备，再点击上方某位冒险者的【交付成交】或直接在此处原价售出。</div>
+                <div id="direct-sell-preview" class="op-desc">请在左侧仓库选中一件装备，即可交付客人、完成悬赏、原价售出或送入皇家拍卖行。</div>
               </div>
               <div class="direct-sell-btns">
-                <button id="btn-direct-sell" class="pixel-btn btn-gold" disabled>原价直接卖给行商</button>
+                <button id="btn-direct-sell" class="pixel-btn btn-gold" disabled>原价卖给行商</button>
                 <button id="btn-auction-selected" class="pixel-btn btn-purple" disabled>送入皇家拍卖行</button>
               </div>
             </div>
           </div>
 
-          <!-- TAB 6: BLACKSMITH SKILL TREE -->
+          <!-- TAB 6: HERO EXPEDITIONS (7-Slot Loadout + 5 Elemental Bosses) -->
+          <div id="tab-expedition" class="tab-pane">
+            <div class="exp-top-grid">
+              <!-- Hero 7-Slot Paper Doll Loadout -->
+              <div class="hero-loadout-card pixel-inset">
+                <div class="section-head">
+                  <h3>雇佣勇者出战配置 (穿戴你的自制神装试刀!)</h3>
+                  <button id="btn-auto-equip" class="pixel-btn btn-small btn-cyan">一键穿戴最强</button>
+                </div>
+                <div id="hero-slots-grid" class="hero-slots-grid"></div>
+                <div id="hero-total-stats" class="hero-stats-strip"></div>
+                <div id="hero-elem-tags" class="hero-elems-strip"></div>
+              </div>
+
+              <!-- Live RPG Battle Arena -->
+              <div class="battle-arena-card pixel-inset">
+                <div class="section-head">
+                  <h3 id="arena-title">秘境 Boss 试刀演武场</h3>
+                  <span id="arena-stamina-tag" class="tag-chip chip-gold">今日体力: 3/3</span>
+                </div>
+                <div id="battle-stage-view" class="battle-stage-view">
+                  <div class="empty-sub">在下方选择一座秘境 Boss 发起挑战！针对 Boss 元素弱点打造神装可触发 <b>+35% 元素克制暴击</b>！</div>
+                </div>
+                <div id="battle-log-box" class="battle-log-box"></div>
+              </div>
+            </div>
+
+            <div class="forge-section" style="margin-top:10px;">
+              <div class="section-head">
+                <h3>五大秘境 Boss 远征 (击败 Boss 是晋升工坊境界的必经试炼！)</h3>
+              </div>
+              <div id="boss-list-grid" class="boss-list-grid"></div>
+            </div>
+          </div>
+
+          <!-- TAB 7: SKILL TREE (15 Skills, Lv.1~50) -->
           <div id="tab-skills" class="tab-pane">
             <div class="skills-header pixel-inset">
               <div class="skills-header-left">
-                <div class="market-title">铁匠宗师技能树</div>
-                <div class="market-sub">通过锻造、附魔、交易和抽卡积累铁匠经验升级！每升 1 级获得 <b>+1 技能点 (SP)</b>，自由打造火锤/附魔/商道流派！</div>
+                <div class="market-title">铁匠宗师技能树 (Lv.1 ~ Lv.50 深度成长)</div>
+                <div class="market-sub">通过锻造、附魔、完成悬赏、远征 Boss 和解锁图鉴获得铁匠经验！每升 1 级获得 <b>+1 技能点 (SP)</b>！</div>
               </div>
               <div class="skills-header-right">
                 <div class="sp-counter">
@@ -422,24 +517,63 @@
                   <span>铁匠等级:</span>
                   <b id="skill-bs-level" class="cyan-text pixel-num">Lv.1</b>
                 </div>
-                <button id="btn-reset-skills" class="pixel-btn btn-small btn-cyan">洗点重置 (120G)</button>
+                <button id="btn-reset-skills" class="pixel-btn btn-small btn-cyan">洗点重置 (150G)</button>
               </div>
             </div>
-
             <div id="skill-tree-branches" class="skill-branches-grid"></div>
           </div>
 
-          <!-- TAB 7: WORKSHOP UPGRADES & CODEX -->
+          <!-- TAB 8: ACHIEVEMENTS (42 Achievements) -->
+          <div id="tab-achievements" class="tab-pane">
+            <div class="market-top-bar pixel-inset">
+              <div>
+                <div class="market-title">铁匠传奇成就殿堂 (42 项里程碑)</div>
+                <div id="ach-summary-sub" class="market-sub">每累积 10 点成就点，永久提供 <b>锻造品质分 +1 & 装备估价 +1%</b>！</div>
+              </div>
+              <div class="market-btns">
+                <span id="ach-pts-chip" class="tag-chip chip-gold pixel-num" style="padding:5px 9px;font-size:12px;">成就点: 0</span>
+                <button id="btn-claim-all-ach" class="pixel-btn btn-small btn-gold">一键领取全部奖励</button>
+              </div>
+            </div>
+
+            <div class="market-filter-row" id="ach-cat-pills">
+              <button class="mini-pill active" data-ach-cat="all">全部(42)</button>
+              <button class="mini-pill" data-ach-cat="forge">锻造</button>
+              <button class="mini-pill" data-ach-cat="enchant">附魔与元素</button>
+              <button class="mini-pill" data-ach-cat="trade">商道拍卖</button>
+              <button class="mini-pill" data-ach-cat="explore">抽卡图鉴</button>
+              <button class="mini-pill" data-ach-cat="battle">远征委托</button>
+              <button class="mini-pill" data-ach-cat="milestone">神匠之路</button>
+            </div>
+
+            <div id="achievements-grid" class="achievements-grid"></div>
+          </div>
+
+          <!-- TAB 9: WORKSHOP REALMS, HALL OF FAME, UPGRADES & CODEX -->
           <div id="tab-workshop" class="tab-pane">
-            <div class="forge-section">
+            <!-- 5-Realm Progression Card -->
+            <div id="realm-progress-card" class="realm-card pixel-inset"></div>
+
+            <!-- Hall of Fame Showcase (6 Pedestals) -->
+            <div class="forge-section" style="margin-top:12px;">
+              <div class="section-head">
+                <h3>镇店之宝展示厅 (点击展示位鉴赏神器 · 每件展示藏品 +2% 全店估价!)</h3>
+                <span id="hall-count" class="count-chip">0 / 6</span>
+              </div>
+              <div id="hall-of-fame-grid" class="hall-grid"></div>
+            </div>
+
+            <!-- Facility Upgrades -->
+            <div class="forge-section" style="margin-top:12px;">
               <div class="section-head">
                 <h3>工坊设施升级</h3>
-                <span class="hint-text">升级铁匠铺设施永久提高出货率、词条槽位与售卖收益</span>
+                <span id="upgrade-cap-hint" class="hint-text">当前境界上限: Lv.2</span>
               </div>
               <div id="upgrades-grid" class="upgrades-grid"></div>
             </div>
 
-            <div class="forge-section">
+            <!-- Codex -->
+            <div class="forge-section" style="margin-top:12px;">
               <div class="section-head">
                 <h3>奇幻典故锻造图鉴 (52 件)</h3>
                 <span id="codex-progress" class="count-chip">已收集 0/52</span>
@@ -451,6 +585,50 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- MODAL: Weapon / Armor Showcase Collector Card -->
+  <div id="modal-inspect" class="modal-backdrop hidden">
+    <div id="inspect-card-box" class="modal-box inspect-modal pixel-panel">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="insp-rarity-pill" class="rarity-pill pill-ssr">SSR</span>
+          <h2 id="insp-title">神兵鉴赏卡</h2>
+        </div>
+        <button id="btn-close-inspect" class="pixel-btn btn-small">关闭</button>
+      </div>
+      <div class="inspect-body">
+        <div class="inspect-hero-col">
+          <div id="insp-art-frame" class="insp-art-frame">
+            <canvas id="insp-art-canvas" width="160" height="160"></canvas>
+          </div>
+          <div class="insp-rename-row">
+            <input type="text" id="insp-rename-input" class="pixel-input" maxlength="18" placeholder="自定义神器名..." />
+            <button id="btn-insp-rename" class="pixel-btn btn-small btn-cyan">改名</button>
+          </div>
+          <div id="insp-lore" class="insp-lore-box pixel-inset"></div>
+          <div id="insp-chronicle" class="insp-chronicle"></div>
+        </div>
+        <div class="inspect-detail-col">
+          <div class="insp-val-banner pixel-inset">
+            <div><span class="hint-text">综合战力</span><b id="insp-power" class="cyan-text pixel-num" style="font-size:18px;display:block;">0</b></div>
+            <div><span class="hint-text">预估市价</span><b id="insp-value" class="gold-text pixel-num" style="font-size:18px;display:block;">0G</b></div>
+            <div><span class="hint-text">强化 / 词条</span><b id="insp-meta" class="purple-text pixel-num" style="font-size:16px;display:block;">+0 · 0/3</b></div>
+          </div>
+          <div id="insp-stat-bars" class="insp-stat-bars"></div>
+          <div id="insp-synergy-box" class="synergy-bar hidden"></div>
+          <div class="section-head" style="margin-top:4px;"><h3>属性词条 & 镶嵌宝石</h3></div>
+          <div id="insp-affix-list" class="affix-list"></div>
+          <div id="insp-gem-line" class="insp-gem-line hidden"></div>
+        </div>
+      </div>
+      <div class="inspect-footer">
+        <button id="btn-insp-showcase" class="pixel-btn btn-gold">★ 设为镇店之宝</button>
+        <button id="btn-insp-equip" class="pixel-btn btn-green">⚔ 给勇者穿戴出战</button>
+        <button id="btn-insp-enchant" class="pixel-btn btn-purple">前往附魔强化</button>
+        <button id="btn-insp-lock" class="pixel-btn">锁定保护</button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL: Gacha Reveal -->
@@ -486,6 +664,7 @@
         <div class="result-val-line">预估市场价: <b id="result-item-val" class="gold-text pixel-num">0G</b></div>
       </div>
       <div class="result-actions">
+        <button id="btn-result-inspect" class="pixel-btn btn-cyan">卡片鉴赏</button>
         <button id="btn-result-enchant" class="pixel-btn btn-purple">立刻去附魔</button>
         <button id="btn-result-close" class="pixel-btn btn-gold">收入仓库</button>
       </div>
@@ -507,30 +686,29 @@
   <div id="modal-help" class="modal-backdrop hidden">
     <div class="modal-box help-modal pixel-panel">
       <div class="modal-header">
-        <h2>星炉铁匠铺 — 铁匠指南 & 元素共鸣手册</h2>
+        <h2>星炉铁匠铺 v3.0 — 铁匠指南 & 进阶攻略</h2>
         <button id="btn-close-help" class="pixel-btn btn-small">知道了</button>
       </div>
       <div class="help-body">
         <div class="help-step">
-          <b>1. 买材料 & 三大秘境抽卡</b>
-          <p>在【材料商店】采购日常矿石与特价打折货；在【秘境抽卡】抽取摩瑞亚秘银、瓦雷利亚钢、振金、乌鲁神铁、贤者之石、元素符文、无限宝石以及 30 种稀有典故图纸（誓约胜利之剑、霜之哀伤、老魔杖、埃癸斯神盾、无限手套等）！</p>
+          <b>1. 五阶段工坊成长路线（多日耐玩主线）</b>
+          <p>在【工坊】查看晋升条件！从「一阶·边境铁匠村」起步，通过锻造升级、收集图鉴并击败对应秘境 Boss，依次晋升至王城精工街 → 矮人山脉圣炉 → 精灵星塔御用坊 → 神界创世星炉，逐步解锁高阶卡池、皇家拍卖行、满级 Lv.10 设施与 UR 神话锻造！</p>
         </div>
         <div class="help-step">
-          <b>2. 五行 + 光暗时空运属性 & 元素共鸣</b>
-          <p>装备可附魔【金·木·水·火·土】五行与【光·暗·时·空·运】五大高阶本源词条！同件装备凑出以下组合立即触发<b>元素共鸣暴涨售价</b>：<br/>
-          · <b>时空主宰 (时+空)</b>：战力 +20% / 售价 +40%<br/>
-          · <b>光暗交响 (光+暗)</b>：战力 +18% / 售价 +35%<br/>
-          · <b>五行相生 (金水/水木/木火/火土/土金)</b>：战力 +12% / 售价 +25%<br/>
-          · <b>五行大圆满 (≥3种五行)</b>：战力 +25% / 售价 +55%<br/>
-          · <b>天命所归 (运+商 或 运+星)</b>：售价 +45%，且带【运】成交有概率爆星钻！</p>
+          <b>2. 勇者远征试刀 & 元素克制</b>
+          <p>切到【远征】可将你亲手打造的武器+6大防具共 7 件装备穿戴给勇者（不消耗装备），挑战 5 大像素 Boss！针对 Boss 弱点元素打造附魔套装可触发 <b>+35% 元素克制伤害</b>，赢取 Boss 专属神材、海量经验与星钻！</p>
         </div>
         <div class="help-step">
-          <b>3. 铁匠升级与技能树</b>
-          <p>每次锻造、附魔、强化、卖装备都会获得铁匠经验！每升 1 级获得 1 点技能点，可在【技能树】升级「火锤宗师」（双生神兵/省料/扩大金色暴击区）、「秘法附魔」（额外词条槽/高星权重）、「商道星运」（讨价还价/抽卡加运/拍卖加轮）。</p>
+          <b>3. 五行 + 光暗时空运 & 元素共鸣</b>
+          <p>单件装备凑齐以下词条/宝石组合立刻触发共鸣：<br/>
+          · <b>时空主宰 (时+空)</b>：战力 +18% / 售价 +30%<br/>
+          · <b>光暗交响 (光+暗)</b>：战力 +16% / 售价 +26%<br/>
+          · <b>五行相生 / 五行大圆满</b>：战力 +10%~22% / 售价 +18%~38%<br/>
+          · <b>天命所归 (运+商/星)</b>：售价 +32%，且带【运】成交高概率爆星钻！</p>
         </div>
         <div class="help-step">
-          <b>4. 冒险者售卖 & 皇家拍卖行</b>
-          <p>对照冒险者偏好的元素标签交付装备可获 1.4x~2.4x 暴利，还能讨价还价。SR 及以上神装解除锁定后可送入【皇家拍卖行】引发贵族轮番竞拍！</p>
+          <b>4. 鉴赏卡片、镇店之宝、11维排序与 42 项成就</b>
+          <p>点击仓库卡片的【鉴赏】（或双击卡片）可欣赏高清神器卡、重命名神器或设为【镇店之宝】（最多 6 件，每件全店估价 +2%）；在【成就】完成 42 项里程碑既领星钻材料又永久增加品质分与估价！</p>
         </div>
       </div>
     </div>

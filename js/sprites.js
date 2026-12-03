@@ -197,6 +197,18 @@
       '..kpgppggppgpk..','..kpggggggggpk..','..kPPPPPPPPPPk..','...kkkkkkkkkk...',
       '................','................','................','................',
     ],
+    trophy: [
+      '................','....kkkkkkkk....','..kkggggggggkk..','.kgkggssssggkgk.',
+      '.kgkggggggggkgk.','..kkggggggggkk..','....kggggggk....','.....kggggk.....',
+      '......kggk......','......kggk......','.....kggggk.....','....kGGGGGGk....',
+      '...kggggggggk...','...kkkkkkkkkk...','................','................',
+    ],
+    crossed_swords: [
+      '................','..kk........kk..','.k1sk......ks1k.','..k12k....k21k..',
+      '...k12k..k21k...','....k12kk21k....','.....k2112k.....','......k12k......',
+      '.....k2112k.....','....k21kk12k....','..kkggk..kggkk..','.kggwk....kwggk.',
+      '.kWWk......kWWk.','..kk........kk..','................','................',
+    ],
   };
 
   function renderMatrix(templateKey, paletteOverride = null, auraKey = null, scale = 3) {
@@ -356,6 +368,8 @@
     ore_iron:     ['ore', ['#e1e8f2', '#9aa6b8', '#525d70']],
     anvil_logo:   ['anvil_logo', null],
     skill_book:   ['skill_book', null],
+    trophy:       ['trophy', null],
+    battle:       ['crossed_swords', null],
   };
 
   function getNamedIcon(name, scale = 3) {
